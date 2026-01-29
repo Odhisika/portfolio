@@ -147,20 +147,20 @@ export default function Home() {
 
             {/* Subtitle/Description */}
             <p className="text-xl md:text-2xl text-gray-400 mb-12 max-w-3xl mx-auto leading-relaxed animate-fade-in-up font-light" style={{ animationDelay: '0.3s' }}>
-              I've spent <span className="text-white font-medium">3+ years</span> in software engineering, and my goal isn't just to
-              build applications — it's to help you think like a <span className="text-white font-medium">professional software engineer</span>,
-              master problem-solving, and build digital experiences that scale.
+              I've spent <span className="text-white font-medium">3+ years</span> in software engineering, specializing in
+              full-stack development and cryptocurrency trading. I build <span className="text-white font-medium">scalable applications</span> and
+              develop <span className="text-white font-medium">profitable trading strategies</span> that deliver real results.
             </p>
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row justify-center gap-6 mb-20 animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
-              <button className="px-10 py-4 bg-white text-black rounded-full font-semibold text-lg hover:bg-gray-200 transition-all duration-300 hover:scale-105">
+              <a href="#projects" className="px-10 py-4 bg-white text-black rounded-full font-semibold text-lg hover:bg-gray-200 transition-all duration-300 hover:scale-105 text-center">
                 View My Work
-              </button>
+              </a>
 
-              <button className="px-10 py-4 border border-white/20 rounded-full font-semibold text-lg hover:bg-white/5 transition-all duration-300 hover:scale-105">
+              <a href="#contact" className="px-10 py-4 border border-white/20 rounded-full font-semibold text-lg hover:bg-white/5 transition-all duration-300 hover:scale-105 text-center">
                 Contact Me
-              </button>
+              </a>
             </div>
 
             {/* Video/Image Placeholder */}
@@ -252,13 +252,15 @@ export default function Home() {
               <div className="space-y-4">
                 <div className="flex space-x-4">
                   {[
-                    { icon: <Github className="h-5 w-5" />, href: "https://github.com", label: "GitHub" },
+                    { icon: <Github className="h-5 w-5" />, href: "https://github.com/Odhisika", label: "GitHub" },
                     { icon: <Linkedin className="h-5 w-5" />, href: "https://linkedin.com", label: "LinkedIn" },
-                    { icon: <Mail className="h-5 w-5" />, href: "mailto:contact@example.com", label: "Email" }
+                    { icon: <Mail className="h-5 w-5" />, href: "mailto:francis@odhisika.dev", label: "Email" }
                   ].map((social, index) => (
                     <a
                       key={index}
                       href={social.href}
+                      target={social.label !== "Email" ? "_blank" : undefined}
+                      rel={social.label !== "Email" ? "noopener noreferrer" : undefined}
                       className="group p-3 bg-white/5 hover:bg-white/10 rounded-xl transition-all duration-300 hover:scale-110"
                       aria-label={social.label}
                     >
@@ -342,9 +344,15 @@ export default function Home() {
 
           <div className="mt-auto pt-8 border-t border-white/10">
             <div className="flex space-x-4">
-              <Github className="h-5 w-5 text-gray-400 hover:text-white cursor-pointer" />
-              <Linkedin className="h-5 w-5 text-gray-400 hover:text-white cursor-pointer" />
-              <Mail className="h-5 w-5 text-gray-400 hover:text-white cursor-pointer" />
+              <a href="https://github.com/Odhisika" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <Github className="h-5 w-5 text-gray-400 hover:text-white cursor-pointer transition-colors" />
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <Linkedin className="h-5 w-5 text-gray-400 hover:text-white cursor-pointer transition-colors" />
+              </a>
+              <a href="mailto:francis@odhisika.dev" aria-label="Email">
+                <Mail className="h-5 w-5 text-gray-400 hover:text-white cursor-pointer transition-colors" />
+              </a>
             </div>
           </div>
         </nav>
